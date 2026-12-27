@@ -12,6 +12,7 @@ for(const [name,code,css,cls] of [['left','KeyA','left:16px;bottom:18px','lr'],[
  const b=document.createElement('b');b.innerHTML=icon(I[name]);b.ariaLabel=name;b.className=cls||'';b.style.cssText=css+(cls==='s'?';width:42px;height:42px':'');pad.append(b);
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);send('keydown',code);};
  b.onpointerup=b.onpointercancel=()=>send('keyup',code);}
+{const b=document.createElement('b');b.textContent='START';b.ariaLabel='start';pad.append(b);b.onpointerdown=e=>{e.preventDefault();send('keydown','KeyI');send('keyup','KeyI');};}
 // steering wheel: drag around the centre, springs back when released
 const w=document.createElement('div');w.id='wheel';w.innerHTML=icon('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.5"/><path d="M2.5 11h7M14.5 11h7M12 14.5V22"/>');pad.append(w);
 let id=null,from=0,turn=0;window.steer=0;
