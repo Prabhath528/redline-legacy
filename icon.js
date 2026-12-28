@@ -6,3 +6,7 @@ if(fs.existsSync(res)){
   if(d.startsWith('mipmap-'))for(const f of ['ic_launcher.png','ic_launcher_round.png','ic_launcher_foreground.png'])fs.copyFileSync('www/icon.png',path.join(dir,f));
   if(d.startsWith('drawable')&&fs.existsSync(path.join(dir,'splash.png')))fs.copyFileSync('www/black.png',path.join(dir,'splash.png'));}
 }
+// sign every build with the same key, so updates install over the old app and keep the save data
+const gradle='android/app/build.gradle';
+if(fs.existsSync(gradle)&&fs.existsSync('debug.keystore')&&!fs.readFileSync(gradle,'utf8').includes('debug.keystore'))
+ fs.appendFileSync(gradle,"\nandroid { signingConfigs { debug { storeFile file('../../debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } } }\n");
